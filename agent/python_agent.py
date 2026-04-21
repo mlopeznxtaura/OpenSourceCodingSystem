@@ -199,7 +199,7 @@ class PythonAgent:
                 if not self.file_writer:
                     raise RuntimeError("FileWriter not initialized")
                 
-                file_path = self.file_writer.write(
+                abs_path = self.file_writer.write(
                     task.generated_file,
                     code,
                     create_dirs=True,
@@ -207,10 +207,10 @@ class PythonAgent:
                 )
                 
                 # Compute hash
-                file_hash = self.file_writer.compute_hash(file_path)
+                file_hash = self.file_writer.compute_hash(abs_path)
                 task.hash = file_hash
                 
-                logger.info(f"Successfully wrote {file_path}")
+                logger.info(f"Successfully wrote {abs_path}")
                 return True
                 
             except Exception as e:

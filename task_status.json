@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "generated": "2025-01-01T00:00:00",
+  "generated": "2026-04-21T06:01:06.602334",
   "meta": {
     "root": "demo-project",
     "loopActive": false,
-    "completedAt": null,
+    "completedAt": "2026-04-21T06:01:06.602165",
     "totalTasks": 4,
     "completedTasks": 0,
     "failedTasks": 0
@@ -14,13 +14,12 @@
       "id": "rust_backend.pkce_rfc7636",
       "name": "PKCE Implementation",
       "desc": "SHA256 + base64url - RFC 7636 compliant PKCE code verifier/challenge generation",
-      "status": "pending",
+      "status": "running",
       "generatedFile": "src-tauri/src/auth/pkce.rs",
-      "hash": null,
+      "hash": "f533b926baeb34a44ddf6312001e7648732e006c3c5f352d595b08a80ecf79bb",
       "testPassed": false,
       "retries": 0,
       "result": null,
-      "dependencies": [],
       "updatedAt": null
     },
     {
@@ -33,7 +32,6 @@
       "testPassed": false,
       "retries": 0,
       "result": null,
-      "dependencies": [],
       "updatedAt": null
     },
     {
@@ -46,7 +44,6 @@
       "testPassed": false,
       "retries": 0,
       "result": null,
-      "dependencies": [],
       "updatedAt": null
     },
     {
@@ -59,7 +56,6 @@
       "testPassed": false,
       "retries": 0,
       "result": null,
-      "dependencies": ["rust_backend.pkce_rfc7636"],
       "updatedAt": null
     }
   ]

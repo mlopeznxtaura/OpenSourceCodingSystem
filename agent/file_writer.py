@@ -70,7 +70,7 @@ class FileWriter:
         abs_path.write_text(code_with_header, encoding="utf-8")
         
         logger.info(f"Wrote {len(code_with_header)} bytes to {abs_path}")
-        return abs_path
+        return abs_path.resolve()  # Return resolved absolute path
 
     def _add_header(self, code: str, file_path: Path) -> str:
         """Add auto-generated header to code.
@@ -112,6 +112,7 @@ class FileWriter:
         if isinstance(file_path, str):
             file_path = Path(file_path)
         
+        # If path is not absolute, make it relative to output_dir
         if not file_path.is_absolute():
             file_path = self.output_dir / file_path
         
