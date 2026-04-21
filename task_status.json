@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "generated": "2025-01-01T00:00:00",
+  "meta": {
+    "root": "demo-project",
+    "loopActive": false,
+    "completedAt": null,
+    "totalTasks": 4,
+    "completedTasks": 0,
+    "failedTasks": 0
+  },
+  "tasks": [
+    {
+      "id": "rust_backend.pkce_rfc7636",
+      "name": "PKCE Implementation",
+      "desc": "SHA256 + base64url - RFC 7636 compliant PKCE code verifier/challenge generation",
+      "status": "pending",
+      "generatedFile": "src-tauri/src/auth/pkce.rs",
+      "hash": null,
+      "testPassed": false,
+      "retries": 0,
+      "result": null,
+      "dependencies": [],
+      "updatedAt": null
+    },
+    {
+      "id": "python_utils.oauth_callback",
+      "name": "OAuth Callback Server",
+      "desc": "Local HTTP server to handle OAuth redirect with auth code",
+      "status": "pending",
+      "generatedFile": "src/utils/oauth_callback.py",
+      "hash": null,
+      "testPassed": false,
+      "retries": 0,
+      "result": null,
+      "dependencies": [],
+      "updatedAt": null
+    },
+    {
+      "id": "data.provider_catalog",
+      "name": "Provider Catalog",
+      "desc": "JSON catalog of OAuth providers with endpoints and scopes",
+      "status": "pending",
+      "generatedFile": "src/data/providers.json",
+      "hash": null,
+      "testPassed": false,
+      "retries": 0,
+      "result": null,
+      "dependencies": [],
+      "updatedAt": null
+    },
+    {
+      "id": "rust_backend.token_keychain",
+      "name": "Token Keychain",
+      "desc": "Secure token storage with expiration checking for Rust backend",
+      "status": "pending",
+      "generatedFile": "src-tauri/src/auth/token_keychain.rs",
+      "hash": null,
+      "testPassed": false,
+      "retries": 0,
+      "result": null,
+      "dependencies": ["rust_backend.pkce_rfc7636"],
+      "updatedAt": null
+    }
+  ]
+}
