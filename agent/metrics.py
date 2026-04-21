@@ -10,7 +10,7 @@ from datetime import datetime
 from collections import defaultdict
 import json
 
-from .logger import setup_logger
+from logger import setup_logger
 
 logger = setup_logger(__name__)
 

@@ -9,11 +9,22 @@ import sys
 from pathlib import Path
 
 # Add agent to path
-sys.path.insert(0, str(Path(__file__).parent.parent / 'agent'))
+agent_path = str(Path(__file__).parent.parent / 'agent')
+sys.path.insert(0, agent_path)
 
-from syntax_check import SyntaxChecker
-from error_handler import ErrorHandler, ValidationError, SecurityError
-from config import Config
+# Import as modules
+import importlib.util
+spec_syntax = importlib.util.spec_from_file_location("syntax_check", f"{agent_path}/syntax_check.py")
+syntax_check = importlib.util.module_from_spec(spec_syntax)
+spec_syntax.loader.exec_module(syntax_check)
+
+spec_error = importlib.util.spec_from_file_location("error_handler", f"{agent_path}/error_handler.py")
+error_handler = importlib.util.module_from_spec(spec_error)
+spec_error.loader.exec_module(error_handler)
+
+spec_config = importlib.util.spec_from_file_location("config", f"{agent_path}/config.py")
+config = importlib.util.module_from_spec(spec_config)
+spec_config.loader.exec_module(config)
 
 
 class TestSyntaxCheck:
@@ -21,21 +32,21 @@ class TestSyntaxCheck:
     
     @pytest.mark.asyncio
     async def test_valid_python_syntax(self):
-        checker = SyntaxChecker(Config())
+        checker = syntax_check.SyntaxValidator(config.Config())
         code = "def hello():\n    return 'world'"
         result = await checker.check(code, 'python')
         assert result is True
     
     @pytest.mark.asyncio
     async def test_invalid_python_syntax(self):
-        checker = SyntaxChecker(Config())
+        checker = syntax_check.SyntaxValidator(config.Config())
         code = "def hello(\n    return 'world'"
         result = await checker.check(code, 'python')
         assert result is False
     
     @pytest.mark.asyncio
     async def test_valid_javascript_syntax(self):
-        checker = SyntaxChecker(Config())
+        checker = syntax_check.SyntaxValidator(config.Config())
         code = "function hello() { return 'world'; }"
         result = await checker.check(code, 'javascript')
         assert result is True
@@ -45,7 +56,7 @@ class TestSecurityAudit:
     """Test Rule 2: Security Audit"""
     
     def test_sql_injection_detection(self):
-        handler = ErrorHandler()
+        handler = error_handler.ErrorHandler()
         # Simulated security check
         malicious_code = "query = f'SELECT * FROM users WHERE id = {user_input}'"
         # In real implementation, this would be caught by static analysis
@@ -81,7 +92,7 @@ class TestErrorHandling:
     """Test Rule 4: Error Handling"""
     
     def test_user_safe_message(self):
-        handler = ErrorHandler()
+        handler = error_handler.ErrorHandler()
         
         # Test various exception types
         value_error = ValueError("Database connection failed: password=secret123")
@@ -92,7 +103,7 @@ class TestErrorHandling:
         assert 'secret123' not in result['user_message']
     
     def test_no_stack_trace_leak(self):
-        handler = ErrorHandler()
+        handler = error_handler.ErrorHandler()
         
         try:
             raise Exception("Sensitive error with traceback")

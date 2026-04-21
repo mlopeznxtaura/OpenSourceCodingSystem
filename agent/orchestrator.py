@@ -16,7 +16,7 @@ from .template_coder import TemplateCoder
 from .hybrid_router import HybridRouter
 from .file_writer import FileWriter
 from .syntax_check import SyntaxChecker
-from .logger import setup_logger
+from logger import setup_logger
 
 logger = setup_logger(__name__)
 

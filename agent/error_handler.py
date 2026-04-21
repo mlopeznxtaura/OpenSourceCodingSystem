@@ -9,7 +9,7 @@ from typing import Dict, Any, Optional, Callable
 from functools import wraps
 from datetime import datetime
 
-from .logger import setup_logger
+from logger import setup_logger
 
 logger = setup_logger(__name__)
 
@@ -82,7 +82,8 @@ class ErrorHandler:
         elif isinstance(exc, SecurityError):
             return "Security validation failed. Please review your input."
         elif isinstance(exc, ValueError):
-            return f"Invalid input: {str(exc)[:100]}"
+            # Truncate and sanitize - never expose raw error which may contain secrets
+            return "Invalid input provided. Please check your request."
         elif isinstance(exc, TimeoutError):
             return "Operation timed out. Please try again."
         elif isinstance(exc, MemoryError):
