@@ -1,0 +1,4 @@
+﻿name = "nextaura-app20"
+main = "src/worker.js"
+compatibility_date = "2026-06-17"
+routes = [ { pattern = "app20.nextaura.fit", custom_domain = true } ]
